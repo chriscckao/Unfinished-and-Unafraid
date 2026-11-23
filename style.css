@@ -2,7 +2,8 @@
    Layout system, measured from the 1440px Figma frame:
    - outer edges at 100px and 1340px (content width 1240)
    - inner edges at 300px and 1140px
-   - photo widths: small 570, medium 666, large 750, full 1240
+   - photo widths: small 570, medium 667, large 750, wide 1040, full 1240
+   - spacing: photo→caption 10, photo→photo 100, story→story 150
    - text column: 300px → 1140px
    Everything scales proportionally below 1440px.
    ================================================================== */
@@ -16,11 +17,14 @@
   --cream: #eeddbe;
 
   --font: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
-  /* Figma uses Ogg Text (a paid font). Cormorant Garamond stands in until it's licensed for web. */
-  --font-display: "Ogg Text", "Cormorant Garamond", Georgia, serif;
+  /* Ogg Text from Adobe Fonts (kit zeq4iqm): Light 300, Book 400, Bold 700.
+     Cormorant Garamond shows only if Adobe Fonts can't load. */
+  --font-display: "ogg-text", "Cormorant Garamond", Georgia, serif;
 
   --frame: min(100vw, 1440px);
-  --gap: max(56px, calc(var(--frame) * 100 / 1440));   /* 100px at 1440, from Figma */
+  --gap: max(56px, calc(var(--frame) * 100 / 1440));          /* between photos: 100 */
+  --section-gap: max(84px, calc(var(--frame) * 150 / 1440));  /* between stories: 150 */
+  /* photo to caption: 10px (see figcaption) */
   --text-size: clamp(18px, 1.667vw, 24px);              /* 24px at 1440 */
   --caption-size: clamp(14px, 1.25vw, 18px);            /* 18px light at 1440 */
   color-scheme: light;
@@ -46,7 +50,7 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* ---------- Header: hero photo, title, intro (from Figma, 1440 × 960 hero) ---------- */
+/* ---------- Header: title photo (1440 × 900 in Figma) and byline ---------- */
 
 .site-header {
   max-width: 1440px;
@@ -55,7 +59,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .hero {
   position: relative;
-  aspect-ratio: 1440 / 960;
+  aspect-ratio: 1440 / 900;
   background: #1a1410;
   overflow: hidden;
 }
@@ -66,21 +70,31 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   object-fit: cover;
 }
 
-/* Archival print sitting on the photo: x 995, y 142, 345 × 490 in Figma */
+/* Archival prints on the photo, placed in Figma px on the 1440 × 900 frame. */
 .hero-print {
   position: absolute;
-  left: calc(995 / 1440 * 100%);
-  top: calc(142 / 960 * 100%);
-  width: calc(345 / 1440 * 100%);
   height: auto;
+  object-fit: cover;
   filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
 }
+.hero-print-denise {            /* x 943, y 104, 246 × 335 */
+  left: calc(943 / 1440 * 100%);
+  top: calc(104 / 900 * 100%);
+  width: calc(246 / 1440 * 100%);
+  aspect-ratio: 246 / 335;
+}
+.hero-print-andrea {            /* x 1123, y 335, 227 × 313 */
+  left: calc(1123 / 1440 * 100%);
+  top: calc(335 / 900 * 100%);
+  width: calc(227 / 1440 * 100%);
+  aspect-ratio: 227 / 313;
+}
 
-/* Title block, right-aligned to x 1340, starting at y 698 */
+/* Title block, right-aligned to x 1340, title at y 682, subtitle at y 756 */
 .hero-titles {
   position: absolute;
   right: calc(100 / 1440 * 100%);
-  top: calc(698 / 960 * 100%);
+  top: calc(682 / 900 * 100%);
   text-align: right;
   color: var(--cream);
 }
@@ -90,97 +104,27 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   font-family: var(--font-display);
   font-weight: 700;
   font-size: calc(var(--frame) * 55 / 1440);
-  line-height: 1.15;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
 .site-subtitle {
-  margin: 0.15em 0 0;
+  margin: calc(var(--frame) * 8 / 1440) 0 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 400;
   font-size: calc(var(--frame) * 28 / 1440);
   letter-spacing: 0.02em;
 }
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--gap) * 0.5);
-  padding-block: calc(var(--gap) * 0.85) var(--gap);
-  margin-left: calc(300 / 1440 * 100%);
-  width: calc(840 / 1440 * 100%);
-}
-
+/* Byline: one line under the photo at x 300, Ogg Light 14px */
 .byline {
-  margin: 0;
-  font-size: max(13px, calc(var(--frame) * 14 / 1440));
+  margin: calc(var(--frame) * 38 / 1440) 0 var(--section-gap) calc(300 / 1440 * 100%);
+  width: calc(840 / 1440 * 100%);
+  font-family: var(--font-display);
   font-weight: 300;
+  font-size: max(13px, calc(var(--frame) * 14 / 1440));
   line-height: 1.35;
 }
-
-.intro-text p { margin: 0 0 1em; line-height: 1.25; }
-.intro-text p:last-child { margin-bottom: 0; }
-
-.chapters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2.2rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chapters a,
-.chapters span {
-  font-size: 0.95em;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.chapters a { border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-.chapters a:hover { color: var(--ink-soft); border-color: var(--ink-soft); }
-.chapters span { color: #a29e97; }
-
-/* ---------- Slim menu that appears after scrolling past the header ---------- */
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0 0 auto;
-  height: env(safe-area-inset-top, 0px);
-  background: var(--paper);
-  z-index: 11;
-}
-
-.slim-nav {
-  position: fixed;
-  top: env(safe-area-inset-top, 0px);
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 12px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px), calc(var(--frame) * 100 / 1440));
-  padding-right: max(16px, env(safe-area-inset-right, 0px), calc(var(--frame) * 100 / 1440));
-  background: rgba(255, 255, 255, 0.94);
-  border-bottom: 1px solid var(--rule);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transform: translateY(-110%);
-  transition: transform 0.3s ease;
-}
-.slim-nav.is-visible { transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .slim-nav { transition: none; } }
-
-.slim-nav .home { text-decoration: none; }
-.slim-nav ul { display: flex; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
-.slim-nav ul a { text-decoration: none; color: var(--ink-soft); }
-.slim-nav ul a.is-current { color: var(--ink); border-bottom: 1px solid var(--ink); }
-.slim-nav ul span { color: #b5b1aa; }
 
 /* ---------- Story ---------- */
 
@@ -193,8 +137,7 @@ body::before {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
-  padding-bottom: var(--gap);
-  scroll-margin-top: 60px;
+  padding-bottom: var(--section-gap);
 }
 
 .chapter-title {
@@ -241,6 +184,7 @@ body::before {
   max-width: none;
   object-fit: cover;
 }
+.collage figcaption.is-above { margin-top: 0; margin-bottom: 10px; }
 .collage figcaption {
   margin-top: 10px;
   margin-left: calc(var(--x) / 1440 * 100%);
@@ -257,13 +201,14 @@ body::before {
 .text p { margin: 0 0 1em; line-height: 1.25; }   /* 24/30 in Figma */
 .text p:last-child { margin-bottom: 0; }
 
-.chapter-end {
-  margin-left: calc(100 / 1440 * 100%);
-  font-size: var(--caption-size);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+/* Story opening: the name in the display face, 48px, running into the text */
+.intro .lead {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 2em;
+  line-height: 0;
 }
-.chapter-end a { text-decoration: none; border-bottom: 1px solid var(--ink); }
+.intro p:first-child { padding-top: 0.35em; }
 
 .coming-soon {
   margin-left: calc(300 / 1440 * 100%);
@@ -286,15 +231,14 @@ body::before {
     padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .hero { aspect-ratio: auto; height: min(78vh, 620px); }
-  .hero-print { left: auto; right: 6%; top: 7%; width: 34%; }
+  .hero-print-denise { left: auto; right: 22%; top: 6%; width: 30%; }
+  .hero-print-andrea { left: auto; right: 5%; top: 24%; width: 28%; }
   .hero-titles { right: max(16px, env(safe-area-inset-right, 0px)); left: 16px; top: auto; bottom: 7%; }
   .site-title { font-size: 34px; }
   .site-subtitle { font-size: 18px; }
-  .intro {
+  .byline {
     width: auto;
-    margin-left: 0;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    margin: 20px max(16px, env(safe-area-inset-right, 0px)) var(--section-gap) max(16px, env(safe-area-inset-left, 0px));
   }
   .chapter { gap: 56px; }
 
@@ -308,15 +252,13 @@ body::before {
   .photo.is-portrait.is-inner-right { margin-left: 22%; }
   .photo.is-full { width: 100%; margin-left: 0; }
   .photo.is-wide { width: 100%; margin-left: 0; }
+  .photo figcaption { width: auto !important; margin-left: 0 !important; }
 
   /* Collages keep their composition and use the full screen width. */
   .collage { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
-  .collage figcaption { width: auto; margin-inline: 16px; }
+  .collage figcaption { width: auto !important; margin-inline: 16px !important; }
   .chapter > [style*="--space-before"] { margin-top: calc((var(--space-before) - 100) * 0.56px); }
 
-  .text, .coming-soon, .chapter-end { width: auto; margin-left: 0; }
+  .text, .coming-soon { width: auto; margin-left: 0; }
 
-  .slim-nav { font-size: 12px; }
-  .slim-nav .home { display: none; }
-  .slim-nav ul { gap: 1.1rem; }
 }

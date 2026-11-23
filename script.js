@@ -5,7 +5,7 @@
 const CHARACTERS = [
   { id: "denise", label: "Denise Cody", file: "content/denise-cody.txt", ready: true },
   { id: "les", label: "Les Wright", file: "content/les-wright.txt", ready: true },
-  { id: "andrea", label: "Andrea Stoeckel", file: "content/andrea-stoeckel.txt", ready: false },
+  { id: "andrea", label: "Andrea Stoeckel", file: "content/andrea-stoeckel.txt", ready: true },
 ];
 
 // Positions and sizes on the 1440px Figma grid.
@@ -36,10 +36,18 @@ function parseContent(raw) {
     const text = block.trim();
     if (!text) continue;
 
+    const toParagraphs = (s) => s.split(/\n\s*\n/).map((p) => p.trim().replace(/\s*\n\s*/g, " ")).filter(Boolean);
+
     const textMatch = text.match(/^text:\s*([\s\S]*)$/);
     if (textMatch) {
-      const paragraphs = textMatch[1].split(/\n\s*\n/).map((p) => p.trim().replace(/\s*\n\s*/g, " ")).filter(Boolean);
-      items.push({ type: "text", paragraphs });
+      items.push({ type: "text", paragraphs: toParagraphs(textMatch[1]) });
+      continue;
+    }
+
+    // "intro: Name" on the first line, then the opening text.
+    const introMatch = text.match(/^intro:[ \t]*(.*)\n([\s\S]*)$/);
+    if (introMatch) {
+      items.push({ type: "intro", name: introMatch[1].trim(), paragraphs: toParagraphs(introMatch[2]) });
       continue;
     }
 
@@ -94,12 +102,31 @@ function renderPhoto(item) {
   img.addEventListener("load", () => {
     if (img.naturalHeight > img.naturalWidth) fig.classList.add("is-portrait");
   });
-  if (item.caption) fig.append(el("figcaption", {}, item.caption));
+  if (item.caption) {
+    const cap = el("figcaption", {}, item.caption);
+    // Optional: caption placed independently of the photo (Figma px on the 1440 grid).
+    if (item["caption-x"] || item["caption-width"]) {
+      const cx = parseFloat(item["caption-x"]) || x;
+      const cw = parseFloat(item["caption-width"]) || w;
+      cap.style.marginLeft = ((cx - x) / w) * 100 + "%";
+      cap.style.width = (cw / w) * 100 + "%";
+      cap.style.textAlign = "left";
+    }
+    if (item["caption-align"]) cap.style.textAlign = item["caption-align"];
+    fig.append(cap);
+  }
   return fig;
 }
 
 function renderText(item) {
   return el("div", { class: "text" }, item.paragraphs.map((p) => el("p", {}, p)));
+}
+
+// Opening text of a story: the person's name set large at the start of the first paragraph.
+function renderIntro(item) {
+  const [first = "", ...rest] = item.paragraphs;
+  const lead = el("span", { class: "lead", "aria-hidden": "true" }, item.name);
+  return el("div", { class: "text intro" }, [el("p", {}, [lead, " " + first]), ...rest.map((p) => el("p", {}, p))]);
 }
 
 // Overlapping photos, positioned exactly as in Figma (percentages of the 1440 frame).
@@ -124,13 +151,15 @@ function renderCollage(item) {
     cap.style.setProperty("--x", parseFloat(item["caption-x"]) || 100);
     cap.style.setProperty("--w", parseFloat(item["caption-width"]) || 750);
     cap.style.textAlign = item["caption-align"] === "center" ? "center" : "left";
-    fig.append(cap);
+    if (item["caption-position"] === "top") { cap.classList.add("is-above"); fig.prepend(cap); }
+    else fig.append(cap);
   }
   return fig;
 }
 
 function renderItem(item) {
-  const node = item.type === "text" ? renderText(item) : item.type === "collage" ? renderCollage(item) : renderPhoto(item);
+  const render = { text: renderText, intro: renderIntro, collage: renderCollage, photo: renderPhoto }[item.type];
+  const node = render(item);
   const space = parseFloat(item["space-before"]);
   if (!Number.isNaN(space)) node.style.setProperty("--space-before", space);
   return node;
@@ -158,39 +187,10 @@ async function renderChapter(character, container) {
       "Couldn't load " + character.file + ". If you opened index.html straight from your computer, " +
       "start a local preview server instead (see README.txt)."));
   }
-
-  section.append(el("p", { class: "chapter-end" }, el("a", { href: "#top" }, "Back to top")));
-}
-
-function buildMenus() {
-  const items = (cls) =>
-    CHARACTERS.map((c) =>
-      el("li", {}, c.ready ? el("a", { href: "#" + c.id, "data-target": c.id }, c.label) : el("span", { title: "Coming soon" }, c.label))
-    );
-  document.querySelector(".chapters").append(...items());
-  document.querySelector(".slim-nav ul").append(...items());
-}
-
-function watchScroll() {
-  const nav = document.querySelector(".slim-nav");
-  const header = document.querySelector(".site-header");
-  new IntersectionObserver(([entry]) => nav.classList.toggle("is-visible", !entry.isIntersecting)).observe(header);
-
-  const links = [...nav.querySelectorAll("a[data-target]")];
-  const sections = [...document.querySelectorAll(".chapter")];
-  const update = () => {
-    let current = null;
-    for (const s of sections) if (s.getBoundingClientRect().top < window.innerHeight * 0.4) current = s.id;
-    links.forEach((a) => a.classList.toggle("is-current", a.dataset.target === current));
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  update();
 }
 
 (async function start() {
-  buildMenus();
   const story = document.querySelector(".story");
   for (const c of CHARACTERS) await renderChapter(c, story);
-  watchScroll();
   if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
 })();
