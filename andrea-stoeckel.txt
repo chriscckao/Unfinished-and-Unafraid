@@ -1,0 +1,114 @@
+title: Andrea Stoeckel
+
+# ------------------------------------------------------------------
+# HOW THIS FILE WORKS: see the notes at the top of denise-cody.txt.
+# Entries are separated by ---. Lines starting with # are ignored.
+# ------------------------------------------------------------------
+
+---
+quote:
+“I've struggled with finding community that accepted me most of my life. The LGBTQIA2S+ community is that for me.”
+---
+intro: Andrea Stoeckel
+space-before: 50
+[[Andrea Stoeckel]], a retired minister of the United Church of Christ who specialized in interim work, has hit plenty of milestones this year. She turned 70 in October and is three years away from being ordained for four decades. She has read more than 180 books, surpassing her goal of 150. She finished unboxing after moving into senior housing in 2024, where she now serves as the vice president of the tenant association. To Andrea, these days, having a roof over her head, a door that locks, and energy to shelve her books are celebrations too.
+
+Raised in Rhode Island in what she described as an “alcoholic household” and impacted deeply by abuse, Andrea never came out to her parents before they passed away at the end of the 70s. “Lesbian” was a word not to be spoken out loud when she was growing up. She dives into religions as church feels safer than home. After entering seminary in 1984, Andrea was in and out of the closet for decades. When she eventually decided to live as her true self, she was shut off by her sister, who believes that “being gay is catching.” The siblings haven’t spoken for more than two decades. Andrea is also forbidden to meet her great-niece for the same reason.
+---
+collage:
+height: 1495
+layer: Andrea5.png | x 528 | y 17 | w 594 | h 796 | rotate 3.43 | alt A handwritten letter by Andrea on lined notebook paper.
+layer: Andrea_Kao_1.jpg | x 300 | y 491 | w 670 | h 1004 | alt Andrea sits in Plymouth Congregational Church in front of a stained-glass window.
+caption: Andrea poses in Plymouth Congregational Church, a welcoming-to-all, progressive space where she tries attending service once a month.
+caption-x: 300
+caption-width: 670
+---
+collage:
+height: 570
+layer: Andrea1b.png | x 540 | y 5 | w 426 | h 339 | rotate -1.33 | alt The back of a snapshot with handwriting, dated April 25, 1985.
+layer: Andrea1.png | x 116 | y 14 | w 426 | h 339 | rotate -1.33 | alt An archival snapshot of Andrea in a white dress seated in a living room.
+layer: Andrea2.png | x 487 | y 216 | w 426 | h 339 | rotate 1.3 | alt An archival snapshot of Andrea in a white dress standing by a door.
+layer: Andrea2b.png | x 911 | y 226 | w 426 | h 339 | rotate 1.3 | alt The back of a snapshot with handwritten dialogue, dated April 25, 1985.
+---
+photo: Andrea_Kao_2.jpg
+position: inner-left
+size: large
+caption: Andrea ruffles the hair of her neighbor Eddie Cayea, who came over to borrow a muffin tin.
+alt: Andrea ruffles her neighbor's hair in her kitchen.
+---
+photo: Andrea_Kao_3.jpg
+position: right
+size: large
+caption: The stained-glass cross gifted to Andrea by her aunt and uncle for her ordination is hung on her window.
+alt: A stained-glass cross hangs in a sunlit window beside a small plant.
+---
+text:
+Since her divorce from her ex-wife of 23 years and being displaced for four months in 2024, she put work into getting out of isolation, Andrea said. She has relied on paratransit to move around the city, but the buses don’t always show up, which adds another layer of challenge to reaching physical community. She tries attending services at Plymouth Congregational Church, a welcoming-to-all, progressive church, once a month. During Lent this year, Andrea was invited to lead Bible Studies after Sunday service. One of the books the group discusses, titled “Better Ways to Read the Bible,” was written by Pastor Zach W. Lambert and focused on healing and inclusion, which Andrea said feels akin to her theology. “The most important thing to me is people are happy in their theology as well as their life. It is interesting to see how, no matter who you are and where you are, one is welcome to the church.”
+---
+photo: Andrea_Kao_4.jpg
+position: full
+caption: Photos of Andrea, her sister and her nephew are shown through a crack of sunlight shining through her window. The siblings haven’t spoken for more than 20 years.
+caption-x: 300
+caption-width: 840
+alt: A shaft of sunlight falls across family photos in a dark room.
+---
+photo: Andrea_Kao_5.jpg
+position: left
+size: wide
+caption: Andrea arrives early at the Plymouth Congregational Church during Lent.
+alt: Seen from above, Andrea sits reading among empty pews, her walker beside her.
+---
+photo: Andrea_Kao_6.jpg
+position: right
+size: large
+caption: Andrea leads a Bible study group, discussing the book “Better Ways to Read the Bible” by Zach W. Lambert
+alt: Andrea smiles at a table during a Bible study group.
+---
+photo: Andrea_Kao_7.jpg
+position: left
+size: large
+caption: After exiting a Call-a-Bus, Andrea uses her walker on her way to church.
+alt: Andrea and her walker reflected in a puddle under bare trees.
+---
+photo: Andrea_Kao_8.jpg
+position: inner-left
+size: wide
+caption: Andrea leaving a Call-a-Bus to attend LGBTQ+ Family Day of Visibility at the Rosamond Gifford Zoo in Syracuse.
+alt: Andrea steps off a bus next to a tree in blossom.
+---
+text:
+In addition to religion, social justice has also played a significant role in her life. She is never short of magnets, pins and flags representing human rights. Being seen as an “underdog” for lisping and stuttering as a kid, living with fetal alcohol spectrum disorder and dyslexia draws her to helping others, often people who are marginalized and othered. **“I want to be as accessible the way people weren’t to me as I was growing up,”** she said. She was arrested in the late 1970s at a pro-Roe rally in Boston before Roe v. Wade was passed. In the 1980s, she joined AIDS awareness programs and made home health visits to a nurse who was infected with AIDS from a needle. In her teenage years, she also taught children with Down Syndrome how to swim. She performed ceremonies for same sex marriages before they were legal, using hand-made certificates, with the bottom noting that the paper would be recognized once the marriages were legalized.
+
+“Feminism and equality wrapped themselves around me even in the conservative WASP community I grew up in,” she said. Authors like Robin Morgan and Gloria Steinem, who wrote about and helped architect feminism, shaped her perspectives on the world. Her parish brought her to New York State thirty years ago, and she stayed because it feels safe for her as a queer woman living with disability.
+---
+collage:
+height: 1120
+layer: Andrea6.png | x 338 | y 20 | w 595 | h 423 | rotate -4.03 | alt A handwritten note by Andrea on torn notebook paper.
+layer: Andrea_Kao_9.jpg | x 570 | y 265 | w 570 | h 855 | alt Andrea wrapped in a pink blanket with a unicorn hood in front of her bookshelves.
+caption: Andrea wraps herself in her blanket with a unicorn hood. The sparkling creatures make her smile.
+caption-x: 570
+caption-width: 570
+---
+photo: Andrea_Kao_10.jpg
+position: left
+size: small
+caption: A photo of Andrea in her childhood.
+alt: An old photograph of Andrea as a child among other photos on a table.
+---
+collage:
+height: 855
+layer: Andrea_Kao_11.jpg | x 590 | y 0 | w 750 | h 500 | alt Andrea sits on her bed in her room, resting her chin on her hand.
+layer: Andrea4.png | x 396 | y 435 | w 569 | h 405 | rotate -3.11 | alt A handwritten note by Andrea on torn notebook paper.
+caption: Andrea contemplates mid-conversation in her room.
+caption-x: 590
+caption-width: 750
+caption-position: top
+---
+photo: Andrea3.png
+position: left
+size: wide
+alt: An archival snapshot of Andrea buried up to the shoulders in sand at the beach.
+---
+quote-right:
+space-before: 50
+“I am at the end of the baby boomers, we are as queer as everybody else is.”
