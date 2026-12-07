@@ -1,0 +1,492 @@
+/* ==================================================================
+   Layout system, measured from the 1440px Figma frame:
+   - outer edges at 100px and 1340px (content width 1240)
+   - inner edges at 300px and 1140px
+   - photo widths: small 570, medium 667, large 750, wide 1040, full 1240
+   - spacing: photo→caption 10, photo→photo 100, story→story 150
+   - text column: 300px → 1140px
+   Everything scales proportionally below 1440px.
+   ================================================================== */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1d1c1a;
+  --ink-soft: #55524d;
+  --rule: #e4e1dc;
+
+  --cream: #eeddbe;
+
+  --font: "Alegreya Sans", "Gill Sans", "Segoe UI", sans-serif;
+  /* Ogg Text from Adobe Fonts (kit zeq4iqm): Light 300, Book 400, Bold 700.
+     Cormorant Garamond shows only if Adobe Fonts can't load. */
+  --font-display: "ogg-text", "Cormorant Garamond", Georgia, serif;
+  /* The main title uses Ogg (the display family), not Ogg Text. It shows once
+     Ogg is added to the Adobe Fonts web project; until then Ogg Text stands in. */
+  --font-title: "ogg", "ogg-text", "Cormorant Garamond", Georgia, serif;
+
+  --frame: min(100vw, 1440px);
+  --gap: max(56px, calc(var(--frame) * 100 / 1440));          /* between photos: 100 */
+  --section-gap: max(84px, calc(var(--frame) * 150 / 1440));  /* between stories: 150 */
+  /* photo to caption: 10px (see figcaption) */
+  /* Type scales with the frame (the page width without the scrollbar), so lines
+     break exactly where they do in the 1440px Figma frame. */
+  --text-size: max(18px, calc(var(--frame) * 24 / 1440));     /* 24px at 1440 */
+  --caption-size: max(14px, calc(var(--frame) * 18 / 1440));  /* 18px light at 1440 */
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- Header: title photo (1440 × 900 in Figma) and byline ---------- */
+
+.site-header {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.hero {
+  position: relative;
+  aspect-ratio: 1440 / 837;   /* Figma: the title photo ends at y 837 */
+  background: #1a1410;
+  overflow: hidden;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Archival prints on the photo, placed in Figma px on the 1440 × 900 frame. */
+.hero-print {
+  position: absolute;
+  height: auto;
+  object-fit: cover;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+.hero-print-denise {            /* Figma: 246 × 335 box at x 943, y 75.6; the print itself is 225.8 × 320.9, tilted -3.7° */
+  left: calc(953.1 / 1440 * 100%);
+  top: calc(82.5 / 837 * 100%);
+  width: calc(225.8 / 1440 * 100%);
+  aspect-ratio: 225.8 / 320.9;
+  transform: rotate(-3.7deg);
+}
+.hero-print-andrea {            /* Figma: 227 × 313 box at x 1123, y 307.2; the print itself is 214.6 × 304.2, tilted 2.3° */
+  left: calc(1128.8 / 1440 * 100%);
+  top: calc(311.5 / 837 * 100%);
+  width: calc(214.6 / 1440 * 100%);
+  aspect-ratio: 214.6 / 304.2;
+  transform: rotate(2.3deg);
+}
+
+/* Title block, right-aligned to x 1340: title box at y 646, subtitle box at y 730 */
+.hero-titles {
+  position: absolute;
+  right: calc(100 / 1440 * 100%);
+  top: calc(646 / 837 * 100%);
+  text-align: right;
+  color: var(--cream);
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(var(--frame) * 55 / 1440);
+  line-height: calc(84 / 55);   /* Figma: Ogg Bold Italic 55, text box 84px tall */
+  padding-right: 0.145em;       /* Figma keeps the space after "Unafraid", nudging the title 8px left */
+}
+
+.site-subtitle {
+  margin: 0;   /* Figma: subtitle box starts right where the title box ends (y 771) */
+  font-family: var(--font-display);
+  font-weight: 500;   /* Figma: Ogg Text Medium 25.4, auto line height */
+  font-size: calc(var(--frame) * 25.4 / 1440);
+  line-height: calc(34 / 25.4);   /* Figma text box 34px tall */
+  letter-spacing: 0;
+}
+
+/* Byline: one line under the photo at x 300, Ogg Light 14px */
+.byline {
+  margin: calc(var(--frame) * 35 / 1440) 0 max(84px, calc(var(--frame) * 240 / 1440)) calc(300 / 1440 * 100%);
+  width: calc(840 / 1440 * 100%);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(13px, calc(var(--frame) * 14 / 1440));
+  line-height: calc(19 / 14);   /* Figma: Ogg Text Medium 14, text box 19px tall */
+}
+
+/* ---------- Sticky menu (appears after the title photo) and About panel ---------- */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 11;
+}
+
+.topbar {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-block: 7px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px), calc((100vw - var(--frame)) / 2 + var(--frame) * 100 / 1440));
+  padding-right: max(16px, env(safe-area-inset-right, 0px), calc((100vw - var(--frame)) / 2 + var(--frame) * 100 / 1440));
+  background: rgba(0, 0, 0, 0.85);   /* option A: black at 85% */
+  color: var(--cream);
+  font-family: var(--font-display);   /* Ogg Text */
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 400;                   /* Book; bold (700) on hover and for the current story */
+  transform: translateY(-110%);
+  transition: transform 0.3s ease;
+}
+.topbar.is-visible { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
+
+.topbar .home {
+  margin-right: auto;
+  font-family: var(--font-title);     /* Ogg (display family) */
+  font-style: normal;
+  font-weight: 700;                   /* Ogg Bold, upright */
+  color: var(--cream);
+  text-decoration: none;
+}
+.topbar ul { display: flex; gap: 1.8rem; margin: 0; padding: 0; list-style: none; }
+.topbar ul a { display: inline-flex; flex-direction: column; text-decoration: none; color: var(--cream); }
+.topbar ul a::after {          /* reserves the bold width so names don't shift */
+  content: attr(data-label);
+  font-weight: 700;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+.topbar ul a:hover,
+.topbar ul a:focus-visible,
+.topbar ul a.is-current { font-weight: 700; }
+
+.about-open {
+  display: inline-flex;
+  flex-direction: column;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--cream);
+  cursor: pointer;
+}
+.about-open:hover, .about-open:focus-visible { font-weight: 700; }
+.topbar a:focus-visible, .topbar button:focus-visible { outline: 1px solid var(--cream); outline-offset: 3px; }
+.about-open::after {          /* reserves the bold width, like the names */
+  content: attr(data-label);
+  font-weight: 700;
+  block-size: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* The Project Statement opens as a full cream page over the site. Its text sits in the
+   same column as the story text (x 300, 840 wide on the 1440 grid). */
+dialog.about {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(96px, calc(var(--frame) * 140 / 1440)) 0 max(96px, calc(var(--frame) * 160 / 1440));
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cream);   /* #EEDDBE */
+  color: var(--ink);
+  font-size: var(--text-size);
+  line-height: 1.25;
+}
+dialog.about > h2,
+dialog.about > p {
+  width: calc(var(--frame) * 840 / 1440);
+  margin-left: calc((100% - var(--frame)) / 2 + var(--frame) * 300 / 1440);
+}
+dialog.about::backdrop { background: rgba(20, 18, 16, 0.55); }
+dialog.about h2 {
+  margin-top: 0;
+  margin-bottom: 0.8em;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 700;   /* Ogg Bold Italic, like the site title */
+  font-size: 1.667em;
+}
+/* Same as the story paragraphs: Alegreya Sans Regular 24 / 30, one blank 30px line between paragraphs */
+dialog.about p {
+  margin-top: 0;
+  margin-bottom: 1.25em;
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: var(--text-size);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+dialog.about p:last-child { margin-bottom: 0; }
+/* The italic note at the end of the statement: a little smaller than the paragraphs (20 / 26 at 1440) */
+dialog.about p.statement-note {
+  font-size: calc(var(--text-size) * 20 / 24);
+  line-height: 1.3;
+}
+/* "by Christine Kao" under the heading: same type as the site byline (Ogg Text Medium 14) */
+dialog.about p.statement-byline {
+  margin-top: calc(var(--text-size) * -0.8);    /* tucked closer under the heading */
+  margin-bottom: calc(var(--text-size) * 2.5);  /* more room before the first paragraph */
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: max(13px, calc(var(--frame) * 14 / 1440));
+  line-height: calc(19 / 14);
+}
+dialog.about a { color: inherit; text-decoration: underline; text-underline-offset: 0.15em; text-decoration-thickness: 1px; }
+dialog.about a:hover, dialog.about a:focus-visible { text-decoration-thickness: 2px; }
+.about-close {
+  position: fixed;                 /* stays in the corner while the statement scrolls */
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, calc((100% - var(--frame)) / 2 + var(--frame) * 60 / 1440));
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.25s ease;
+}
+.about-close svg line { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.about-close:hover, .about-close:focus-visible { background: rgba(0, 0, 0, 0.08); transform: rotate(90deg); }
+.about-close:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* Drop-down transition: the panel slides down from above the screen while the page
+   behind dims; it slides back up when closing (script.js adds .is-closing first). */
+/* The page drops down slowly, dips just past its resting place, and settles back softly. */
+dialog.about[open] { animation: about-in 1.15s linear backwards; }   /* "backwards": no leftover transform once settled, so the X stays fixed */
+dialog.about[open]::backdrop { animation: backdrop-in 0.6s ease both; }
+dialog.about.is-closing { animation: about-out 0.6s cubic-bezier(0.5, 0, 0.75, 0) both; }
+dialog.about.is-closing::backdrop { animation: backdrop-out 0.6s ease-in both; }
+@keyframes about-in {
+  0%   { transform: translateY(-100%); animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1); }
+  62%  { transform: translateY(2.2%);  animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  82%  { transform: translateY(-0.6%); animation-timing-function: cubic-bezier(0.4, 0, 0.6, 1); }
+  100% { transform: translateY(0); }
+}
+@keyframes about-out { from { transform: none; } to { transform: translateY(-100%); } }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  dialog.about[open], dialog.about[open]::backdrop,
+  dialog.about.is-closing, dialog.about.is-closing::backdrop { animation: none; }
+  .about-close:hover, .about-close:focus-visible { transform: none; }
+}
+
+.chapter { scroll-margin-top: 48px; }
+
+/* ---------- Story ---------- */
+
+.story {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.chapter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  padding-bottom: calc(var(--frame) * 50 / 1440);   /* 50px from the closing quote to the divider */
+}
+
+.chapter-title {
+  /* Visually hidden for now: your mockup has no on-page title.
+     Remove this block's clip rules to show it. */
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Photos: width and x-position come from the content file,
+   as numbers on the 1440px grid (--w and --x). */
+.photo {
+  margin: 0;
+  width: calc(var(--w) / 1440 * 100%);
+  margin-left: calc(var(--x) / 1440 * 100%);
+}
+.photo img { width: 100%; }
+
+.photo figcaption {
+  margin-top: 20px;
+  font-size: var(--caption-size);
+  font-weight: 300;
+  color: var(--ink);
+  line-height: calc(22 / 18);   /* Figma: 18 / 22 */
+  /* The web version of Alegreya Sans Light sets a hair tighter than Figma's;
+     this restores Figma's line lengths so captions wrap at the same words. */
+  letter-spacing: 0.003em;
+}
+.photo.is-full figcaption { text-align: center; }
+
+/* Optional per-item gap override (space-before in the content file, Figma px). */
+.chapter > [style*="--space-before"] {
+  margin-top: calc(var(--frame) * (var(--space-before) - 100) / 1440);
+}
+
+.collage { margin: 0; }
+.collage-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / var(--h);
+}
+.collage-stage img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+}
+.collage figcaption.is-above { margin-top: 0; margin-bottom: 20px; }
+.collage figcaption {
+  margin-top: 20px;
+  margin-left: calc(var(--x) / 1440 * 100%);
+  width: calc(var(--w) / 1440 * 100%);
+  font-size: var(--caption-size);
+  font-weight: 300;
+  line-height: calc(22 / 18);
+  letter-spacing: 0.003em;
+}
+
+.text {
+  width: calc(840 / 1440 * 100%);
+  margin-left: calc(300 / 1440 * 100%);
+}
+.text p { margin: 0 0 1.25em; line-height: 1.25; letter-spacing: 0; }   /* Figma: 24 / 30, one blank 30px line between paragraphs */
+.text .said { font-weight: 500; }
+
+/* Pull quotes: Ogg Light Italic 36/46, at x 300 (or x 500 for closing quotes) */
+.pull-quote {
+  margin: 0 0 0 calc(300 / 1440 * 100%);
+  width: calc(840 / 1440 * 100%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: max(24px, calc(var(--frame) * 36 / 1440));
+  line-height: calc(46 / 36);   /* Figma: Ogg Text Light Italic 36 / 46 */
+  letter-spacing: 0;
+}
+.pull-quote.is-right { margin-left: calc(500 / 1440 * 100%); }
+.pull-quote p { margin: 0; }
+
+/* Divider between stories: a line rising from bottom-left to top-right,
+   1240 × 108.5 in Figma (x 100 to 1340), 50px above and below. */
+.divider {
+  display: block;
+  margin: 0 0 calc(var(--frame) * 50 / 1440) calc(100 / 1440 * 100%);
+  width: calc(1240 / 1440 * 100%);
+  height: auto;
+  aspect-ratio: 1240 / 108.5;
+  overflow: visible;
+}
+.divider line { stroke: var(--ink); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.text p:last-child { margin-bottom: 0; }
+
+/* The person's name in the opening text: Ogg Medium Italic, 40px */
+.text .lead {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: calc(var(--text-size) * 40 / 24);   /* Figma: 40px */
+  line-height: calc(var(--text-size) * 1.25);    /* Figma keeps the 30px line height on this line too */
+}
+
+.coming-soon {
+  margin-left: calc(300 / 1440 * 100%);
+  color: var(--ink-soft);
+  font-weight: 300;
+}
+
+.load-error {
+  margin: 0 auto;
+  max-width: 40em;
+  padding: 2rem 16px;
+  color: #8a2b1d;
+}
+
+/* ---------- Phones and narrow tablets ---------- */
+
+@media (max-width: 760px) {
+  .story {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  /* The title section keeps the exact Figma composition at every width (scales as one piece). */
+  .byline {
+    width: auto;
+    margin: 20px max(16px, env(safe-area-inset-right, 0px)) var(--section-gap) max(16px, env(safe-area-inset-left, 0px));
+  }
+  .chapter { gap: 56px; }
+
+  /* Keep a hint of the left/right rhythm instead of a plain stack. */
+  .photo { width: 88%; margin-left: 0; }
+  .photo.is-right { margin-left: 12%; }
+  .photo.is-inner-left { margin-left: 6%; }
+  .photo.is-inner-right { margin-left: 6%; }
+  .photo.is-portrait { width: 78%; }
+  .photo.is-portrait.is-right,
+  .photo.is-portrait.is-inner-right { margin-left: 22%; }
+  .photo.is-full { width: 100%; margin-left: 0; }
+  .photo.is-wide { width: 100%; margin-left: 0; }
+  .photo figcaption { width: auto !important; margin-left: 0 !important; }
+
+  /* Collages keep their composition and use the full screen width. */
+  .collage { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .collage figcaption { width: auto !important; margin-inline: 16px !important; }
+  .chapter > [style*="--space-before"] { margin-top: calc((var(--space-before) - 100) * 0.56px); }
+
+  .text, .coming-soon, .pull-quote, .pull-quote.is-right { width: auto; margin-left: 0; }
+  .divider { width: 100%; margin-left: 0; }
+  .topbar { gap: 1rem; font-size: 14px; }
+  .topbar .home { display: none; }
+  .topbar ul { gap: 1rem; }
+  .topbar .about-open { margin-left: auto; }
+  dialog.about { padding: 72px 0 64px; }
+  dialog.about > h2,
+  dialog.about > p {
+    width: auto;
+    margin-left: max(16px, env(safe-area-inset-left, 0px));
+    margin-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+}
