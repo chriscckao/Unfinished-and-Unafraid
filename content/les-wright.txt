@@ -1,0 +1,104 @@
+title: Les K. Wright
+
+# ------------------------------------------------------------------
+# HOW THIS FILE WORKS: see the notes at the top of denise-cody.txt.
+# Entries are separated by ---. Lines starting with # are ignored.
+# A photo's "size" can also be an exact width in Figma pixels (e.g. 720).
+# ------------------------------------------------------------------
+
+---
+quote:
+“History unfolds in a spiral. As we are seeing again, our gains can be undone in a very short time. I am concerned that the younger generation does not have the knowledge or tools to survive and resist, which my generation forged.”
+---
+intro: Les K. Wright
+space-before: 50
+Gerry Beritela squeezes [[Les K. Wright]] tightly from behind, burying his head into Les’s back as Les beams a smile at the Sunday brunch at Wolf’s Den, a Syracuse tavern where rainbow fringe curtains and different LGBTQ+ flags hang. The couple, who met at Les’s uncle’s funeral a year earlier, got engaged on the drive here.
+
+Central New York hasn’t always felt like home to Les, a 73-year-old queer historian and long-term AIDS survivor of more than 45 years. He has always known his attraction to men but would monitor his mannerisms in hopes of not revealing his queerness, horrified as he was beaten up as a kid for being perceived as gay.
+---
+photo: Les_Kao_1.jpg
+position: left
+size: large
+caption: Les and his fiancé, Gerry share a kiss at the 1890 House Museum, wearing matching T-shirts Gerry got them.
+alt: Les and his fiancé, Gerry, kiss in front of a wooden door.
+---
+photo: Les_Kao_2.jpg
+position: right
+size: 720
+caption: The bed and DVD shelf of Les are reflected in a photo hung in his room
+alt: Les's bed and DVD shelf reflected in a framed photo, with a blurred figure in the foreground.
+---
+photo: Les_Kao_3.jpg
+position: inner-left
+size: small
+caption: Sitting in McDonald's, Les and Gerry wear their engagement rings found at an antique store.
+alt: Les's and Gerry's hands, wearing engagement rings, rest on a table.
+---
+text:
+Two years after the Stonewall riots in 1969, Les started college in Albany, where the campus literary magazine he was an editor of shared an office with the Gay Liberation Front and the Gay Activist Alliance. He went on to study German and English in West Germany in his senior year of college. His favorite subject has always been German. With the help of a fresh start away from people he knew, Les came out more fully, diving into the gay activist organizations there and eventually leather bars.
+
+In 1979, influenced by Armistead Maupin’s column in the San Francisco Chronicle, Tales of the City, which depicts the life of an LGBTQ+ friend group, and Carl Whitman’s “A Gay Manifesto,” Les moved to San Francisco. When the AIDS epidemic began in the Castro District, so many people around Les died that he was forced into emotional numbness. “Everybody’s dying. I am probably gonna die,” he thought. He was the sole survivor of many peer-led support groups of people living with AIDS. The psychological impact is life-lasting, he said.
+---
+photo: Les_Kao_4.jpg
+position: full
+caption: Les lies on his couch for a portrait in front of his book collections.
+alt: Les naps on a patterned couch in front of full bookshelves.
+---
+photo: Les_Kao_5.jpg
+position: inner-left
+size: large
+caption: Les hosts a mulled wine party in the community room of his apartment, where more than a dozen friends gather for sweets and conversations.
+alt: Friends gather around Les at a mulled wine party in his apartment's community room.
+---
+collage:
+height: 811
+layer: Les4.jpg | x 608 | y 25 | w 646 | h 428 | rotate 4.51 | alt An archival photo of two men in cowboy hats, one in drag in a red top.
+layer: Les_Kao_6.jpg | x 100 | y 311 | w 750 | h 500 | alt Les photographs friends embracing at a dinner table with his phone.
+caption: Les photographs his friend Keith Bertrand embracing Tegan Ace Gorman-Young at the Friends of Dorothy House Dinner. Friends of Dorothy House was established by the married couple Michael DeSalvo and Nick Orth in 1992 to provide hospice care to people with AIDS. They host a monthly community dinner open to all.
+caption-x: 100
+caption-width: 750
+---
+photo: Les_Kao_7.jpg
+position: inner-left
+size: wide
+caption: At a pharmacy, Les waits to pick up his prescription.
+alt: Les waits on a chair in a pharmacy under a "Circle of Care" sign.
+---
+text:
+The city would also introduce him to the bear community, which he has spent more than three decades documenting. “I was in the middle of an orgy, and I looked around, and it just dawned on me,” Les said. “This is not this year’s fashion in gay San Francisco. There’s something bigger going on.” He began to collect ephemera related to bears, including magazines, newspapers, event flyers, now archived at Cornell University.
+
+While Les took the move to the LGBTQ+ hub San Francisco like duck to water, the return to Cortland after his divorce was the polar opposite. “I felt like I had jumped off the top of the Empire State Building and landed face-first on the sidewalk,” Wright said, discussing the deep social isolation he had experienced. In the last three years, Les gradually reconciled with the thought of not moving back to San Francisco and established a queer network in Syracuse. He launched Bear History Project International in 2024, continues to research his third book about bears and will appear in an upcoming documentary about bears. In May 2027, he is ready to start a new home with Gerry.
+---
+photo: Les_Kao_8.jpg
+position: inner-left
+size: large
+caption: A bench outside of Les' apartment collects snow.
+alt: An empty bench in the snow at night outside Les's apartment.
+---
+collage:
+height: 805
+layer: Les2.jpg | x 130 | y 321 | w 687 | h 453 | rotate -5.48 | alt An archival photo of a young Les leaning against a brick wall painted with "Clone Squad!"
+layer: Les1.png | x 690 | y 395 | w 624 | h 333 | rotate 6.64 | alt A handwritten note by Les on lined paper about finding a home in the bear community.
+layer: Les3.jpg | x 602 | y 27 | w 561 | h 366 | rotate 5.72 | alt An archival photo of Les and another man holding "The Bear Book" in a bookstore.
+---
+photo: Les_Kao_9.jpg
+position: inner-left
+size: medium
+caption: Les looks up as he and Gerry walks out of Wolf’s Den, a gay tavern in Syracuse. The couple had just gotten engaged in their car before arriving at Sunday brunch.
+alt: Les, in a knit hat and scarf, looks up at the sky.
+---
+photo: Les_Kao_10.jpg
+position: right
+size: 751
+caption: Les and Gerry, who, at that time, had been engaged for almost two months, embrace each other at the Friends of Dorothy House Dinnner.
+alt: Les and Gerry embrace at a community dinner.
+---
+photo: Les_Kao_11.jpg
+position: inner-right
+size: 720
+caption: Les walks towards the Human Sexuality Collection at Cornell University, where materials related to the bear subculture, including event brochures, email print-outs and flags donated by him in the early 2000s, are housed.
+alt: Les walks past an "Archives" sign, seen through glass.
+---
+quote-right:
+space-before: 50
+“Gay community is essential to me. It is where I feel safe, comfortable, and secure, seen for who I am, and where I can ‘let my hair down’ and completely be myself.”

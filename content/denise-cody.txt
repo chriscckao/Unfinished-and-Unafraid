@@ -1,0 +1,169 @@
+title: Denise Cody
+
+# ------------------------------------------------------------------
+# HOW THIS FILE WORKS
+# Each entry is separated by a line with three dashes: ---
+#
+# A photo entry:
+#   photo:    file name inside the "images" folder
+#   position: left | right | inner-left | inner-right | full
+#   size:     small (570) | medium (667) | large (750) | wide (1040)
+#   caption:  the line shown under the photo (leave out for none)
+#   alt:      a short description for screen readers
+#   space-before: optional, the gap above this item in Figma pixels
+#                 (normally 100)
+#
+# A text entry: write "text:" and put your writing on the lines below.
+# Leave an empty line between paragraphs.
+# In any text:  **words**  are set in medium weight (for quotes),
+#               [[Name]]   is set large in the title font.
+#
+# The story's opening: write "intro:" followed by the person's name,
+# then the opening text, with [[Name]] where the large name goes.
+#
+# A pull quote: write "quote:" (or "quote-right:" for the indented
+# closing quote) and the quote on the next lines.
+#
+# A photo's caption can be placed separately from the photo with
+#   caption-x, caption-width (Figma px) and caption-align: left | center
+#
+# A collage entry (photos that overlap): positions are Figma pixels,
+# measured from the left edge of the 1440 frame and the top of the
+# collage. Each "layer" line is one photo; later layers sit on top.
+#   collage:
+#   height: total height of the collage
+#   layer: file | x 100 | y 0 | w 570 | h 380 | rotate 3 | alt text
+#   caption: ...
+#   caption-x: where the caption starts   caption-width: its width
+#   caption-align: left | center
+#   caption-position: top   (puts the caption above instead of below)
+#
+# Lines starting with # are notes and are ignored.
+# ------------------------------------------------------------------
+
+---
+quote:
+“I hope that the younger generation of LGBTQ+ people continue to grow and flourish beyond my days.”
+---
+intro: Denise Cody
+space-before: 50
+“Roxy poxie puddin pie, kissing them boys and making them cry,” [[Denise Cody]] sings a made-up song to her rescued cat, Roxy.
+
+Two months before Roxy moved in, Denise had to put down her companion of the last two decades, 19-year-old Goober. Her house is filled with orange cat decorations and memorabilia. Turning 65 this year, Denise lives by herself in a senior housing in Syracuse. Many people in her building don’t understand the LGBTQ+ life, she said.
+
+She wears leg warmers year-round, not to keep her legs warm, but to anchor and lift her feet. To adjust her position in the wheelchair, she applies baby powder to her hands constantly to help herself transfer. She also keeps grabber tools across her unit to reach different items.
+---
+photo: Denise_Kao_1.jpg
+position: left
+size: wide
+caption: Denise reads a card from Chorus members to Deborah by her hospital bed. “Losing Deborah, my best friend, is like losing a part of myself,” she said.
+alt: Denise reads a card beside her friend Deborah's hospital bed.
+---
+photo: Denise_Kao_2.jpg
+position: right
+size: small
+caption: A photo of Deborah and Denise at a chorus performance was held by Denise.
+alt: Hands hold an old photograph of two women in matching blue outfits.
+---
+collage:
+height: 1125
+layer: Denise_Kao_3.jpg | x 102 | y 299 | w 1238 | h 826 | alt Denise in a red shirt in her dim, crowded living room.
+layer: Denise1.png | x 287 | y 14 | w 570 | h 459 | rotate -2.78 | alt An archival snapshot of a young woman in a pink dress in a wood-paneled room.
+caption: Denise seconds before posing for a portrait at home, gesturing guitar playing while singing
+caption-x: 102
+caption-width: 1238
+caption-align: center
+---
+text:
+Diagnosed with Spinal Muscular Atrophy Type Three when she was 14 years old, Denise began using a manual wheelchair in her 20s when walking distances became difficult. In 2005, she got her first power wheelchair. “Hell on wheels ever since then,” She said. Nowadays, she also lives with osteoporosis, osteoarthritis, osteopenia and lupus, which slow her movement down and, she hates to admit, reduce her independence, she said.
+
+Despite the challenge of physical discomfort, as long as she can get a ride, she goes socializing, including singing soprano in the Syracuse Gay and Lesbian chorus. Since joining the group in 1996, when she returned to Syracuse, her hometown, from California, she has met many of her friends in the group.
+
+**“The chorus is a lifeline,” Denise said. “It’s family. It’s love. It’s companionship. It’s the ability to be who you are, or whatever you want to be, without anybody judging you.”**
+---
+photo: Denise_Kao_4.jpg
+position: inner-left
+size: wide
+caption: Denise adjusts her position on the wheelchair, which she said is similar to people stretching or moving their bodies when they feel discomfort sitting. The baby powder in her hand helps her transfer herself.
+alt: Denise's hand, dusted with baby powder, presses against the wall beside her wheelchair.
+---
+photo: Denise_Kao_5.jpg
+position: left
+size: large
+caption: Denise sings during the once-a-week chorus rehearsal.
+alt: Denise smiles among singers holding music folders at chorus rehearsal.
+---
+photo: Denise_Kao_6.jpg
+position: right
+size: large
+caption: Denise’s friend Dori Colvin open the car door after driving Denise to an annual community of SAGE Upstate, a non-profit supporting LGBTQ adults in Central New York
+alt: Dori opens the side door of a wheelchair-accessible van for Denise.
+---
+photo: Denise_Kao_7.jpg
+position: left
+size: large
+caption: Goober, Denise’s 19-year-old cat, jumps on her while she was on the toilet. Goober was put down in August.
+alt: Denise's orange cat, Goober, leaps onto her in a small bathroom.
+---
+text:
+One of the friends she grew close to in the chorus is Deborah Hardy, a founding member of the chorus, for whom Denise was her second health proxy.
+
+In late March, Denise read a card from fellow chorus members by Deborah’s hospital bedside. “Hey, we know about rough roads, don’t we?” she said to her. Deborah would pass away exactly a week later on an early April Monday. At the memorial service, the chorus sang “Amazing Grace” and “Irish Blessings,” two songs Deborah had requested, donning the rainbow sashes Deborah had made in the 1990s.
+
+At chorus concerts and other outings, Denise can often be spotted wearing a rainbow beanie gifted to her by another chorus member, Cathy Nelson. It feels like protection to her, Denise said. When she is not wearing the beanie, her purple hair and contagious smile still make her hard to miss.
+---
+photo: Denise_Kao_8.jpg
+position: right
+size: large
+caption: Dori helps Denise dye her hair purple before an outing.
+alt: Dori dyes Denise's hair purple at a bathroom sink.
+---
+collage:
+height: 744
+layer: d09-godmother-card.jpg | x 255 | y 78 | w 1076 | h 397 | rotate 8.57 | alt An archival card reading "Happy Godmother's Day!" beside a snapshot of a woman reading to children.
+layer: Denise_Kao_9.jpg | x 100 | y 364 | w 570 | h 380 | alt Friends with umbrellas gather around Denise on a rainy street.
+caption: Denise chats with a group of friends, three of them from the chorus, after their performance at the Westcott Street Cultural Fair on a rainy day.
+caption-x: 100
+caption-width: 570
+---
+photo: Denise_Kao_10.jpg
+position: right
+size: large
+caption: Preparing to cook dinner, Denise reaches her freezer.
+alt: Denise reaches toward her freezer from her wheelchair in a crowded kitchen.
+---
+photo: Denise_Kao_11.jpg
+position: right
+size: large
+space-before: 38
+caption: Plants wither in the snow outside the senior apartment Denise resides.
+alt: Withered plants in the snow outside an apartment building under bare trees.
+---
+text:
+She considers herself a great advocate, sometimes for herself, and a huge flirt. She spoke to different medical boards about Spinraza, her injection treatment for SMA, which alleviate her pain to engage in daily chores. In addition to Spinraza, recognizing her self-worth has also helped her live life to a fuller extent. “I could lie in my bed all day. I could have ended my life a million times, but I choose not to because I know that I have worth. I have something that I can still offer, despite all the tragedies and all the crap,” Denise said. She believes one gets out of this world what one gives to this world.
+
+Denise has experienced different types of discrimination being female, bisexual, living with disability, and now as an older person. **“It’s too bad that people don't open their eyes, people don’t open their hearts to realize that we are, in essence, just people. I am just another person. I am just Denise Cody,”** she said. Not just for the LGBTQ+ community, the world needs to learn how to get along and respect each other, stay open to chances and share knowledge, she believes. At the younger end of the baby boomers, Denise said queer people her age were lucky to be recognized because of people who came before and fought for their rights. She hopes for a future where the world can be less divided.
+---
+photo: Denise_Kao_12.jpg
+position: inner-left
+size: large
+caption: At a SAGE community dinner where Denise hosted a table, she tips the drag performer Electra Qute.
+alt: Denise hands a tip to a drag performer with pink hair at a community dinner.
+---
+collage:
+height: 500
+layer: Denise_Kao_13.jpg | x 590 | y 0 | w 750 | h 500 | alt Denise laughs and waves in a red sweater.
+layer: Denise2.png | x 215.2 | y 112.9 | w 434.3 | h 349.8 | rotate -6.42 | alt An archival snapshot of a young Denise in a white cap posing by a door.
+caption: Denise smiles to the mirror as she puts purple dyes in her hair.
+caption-x: 590
+caption-width: 750
+---
+photo: Denise_Kao_14.jpg
+position: left
+size: wide
+caption: Denise kisses Goober while wearing an orange cat T-shirt.
+alt: Denise kisses her orange cat, Goober, who climbs onto her shoulder.
+---
+quote-right:
+space-before: 50
+“We live in America, supposed to be the land of the free and the brave. There's not much freedom going on, and it's scary, and all we really need to do is to learn to respect one another and be kind.”
