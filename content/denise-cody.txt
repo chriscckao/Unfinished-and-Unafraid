@@ -96,7 +96,7 @@ alt: Denise smiles among singers holding music folders at chorus rehearsal.
 photo: Denise_Kao_6.jpg
 position: right
 size: large
-caption: Denise’s friend Dori Colvin open the car door after driving Denise to an annual community of SAGE Upstate, a non-profit supporting LGBTQ adults in Central New York
+caption: Denise’s friend Dori Colvin opens the car door after driving Denise to an annual community of SAGE Upstate, a non-profit supporting LGBTQ adults in Central New York
 alt: Dori opens the side door of a wheelchair-accessible van for Denise.
 ---
 photo: Denise_Kao_7.jpg
@@ -140,7 +140,7 @@ caption: Plants wither in the snow outside the senior apartment Denise resides.
 alt: Withered plants in the snow outside an apartment building under bare trees.
 ---
 text:
-She considers herself a great advocate, sometimes for herself, and a huge flirt. She spoke to different medical boards about Spinraza, her injection treatment for SMA, which alleviate her pain to engage in daily chores. In addition to Spinraza, recognizing her self-worth has also helped her live life to a fuller extent. “I could lie in my bed all day. I could have ended my life a million times, but I choose not to because I know that I have worth. I have something that I can still offer, despite all the tragedies and all the crap,” Denise said. She believes one gets out of this world what one gives to this world.
+She considers herself a great advocate, sometimes for herself, and a huge flirt. She spoke to different medical boards about Spinraza, her injection treatment for SMA, which alleviates her pain to engage in daily chores. In addition to Spinraza, recognizing her self-worth has also helped her live life to a fuller extent. “I could lie in my bed all day. I could have ended my life a million times, but I choose not to because I know that I have worth. I have something that I can still offer, despite all the tragedies and all the crap,” Denise said. She believes one gets out of this world what one gives to this world.
 
 Denise has experienced different types of discrimination being female, bisexual, living with disability, and now as an older person. **“It’s too bad that people don't open their eyes, people don’t open their hearts to realize that we are, in essence, just people. I am just another person. I am just Denise Cody,”** she said. Not just for the LGBTQ+ community, the world needs to learn how to get along and respect each other, stay open to chances and share knowledge, she believes. At the younger end of the baby boomers, Denise said queer people her age were lucky to be recognized because of people who came before and fought for their rights. She hopes for a future where the world can be less divided.
 ---
@@ -154,7 +154,7 @@ collage:
 height: 500
 layer: Denise_Kao_13.jpg | x 590 | y 0 | w 750 | h 500 | alt Denise laughs and waves in a red sweater.
 layer: Denise2.png | x 215.2 | y 112.9 | w 434.3 | h 349.8 | rotate -6.42 | alt An archival snapshot of a young Denise in a white cap posing by a door.
-caption: Denise smiles to the mirror as she puts purple dyes in her hair.
+caption: Denise smiles at the mirror as she puts purple dyes in her hair.
 caption-x: 590
 caption-width: 750
 ---
