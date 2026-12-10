@@ -12,27 +12,27 @@ quote:
 ---
 intro: Les K. Wright
 space-before: 50
-Gerry Beritela squeezes [[Les K. Wright]] tightly from behind, burying his head into Les’s back as Les beams a smile at the Sunday brunch at Wolf’s Den, a Syracuse tavern where rainbow fringe curtains and different LGBTQ+ flags hang. The couple, who met at Les’s uncle’s funeral a year earlier, got engaged on the drive here.
+Gerry Beritela squeezes [[Les K. Wright]] tightly from behind, burying his head into Les' back as Les beams a smile at the Sunday brunch at Wolf’s Den, a Syracuse tavern where rainbow fringe curtains and different LGBTQ+ flags hang. The couple, who met at Les’ uncle’s funeral a year earlier, got engaged on the drive here.
 
 Central New York hasn’t always felt like home to Les, a 73-year-old queer historian and long-term AIDS survivor of more than 45 years. He has always known his attraction to men but would monitor his mannerisms in hopes of not revealing his queerness, horrified as he was beaten up as a kid for being perceived as gay.
 ---
 photo: Les_Kao_1.jpg
 position: left
 size: large
-caption: Les and his fiancé, Gerry share a kiss at the 1890 House Museum, wearing matching T-shirts Gerry got them.
+caption: Les and his fiancé, Gerry, share a kiss at the 1890 House Museum, wearing matching T-shirts Gerry got them.
 alt: Les and his fiancé, Gerry, kiss in front of a wooden door.
 ---
 photo: Les_Kao_2.jpg
 position: right
 size: 720
 caption: The bed and DVD shelf of Les are reflected in a photo hung in his room
-alt: Les's bed and DVD shelf reflected in a framed photo, with a blurred figure in the foreground.
+alt: Les' bed and DVD shelf reflected in a framed photo, with a blurred figure in the foreground.
 ---
 photo: Les_Kao_3.jpg
 position: inner-left
 size: small
 caption: Sitting in McDonald's, Les and Gerry wear their engagement rings found at an antique store.
-alt: Les's and Gerry's hands, wearing engagement rings, rest on a table.
+alt: Les' and Gerry's hands, wearing engagement rings, rest on a table.
 ---
 text:
 Two years after the Stonewall riots in 1969, Les started college in Albany, where the campus literary magazine he was an editor of shared an office with the Gay Liberation Front and the Gay Activist Alliance. He went on to study German and English in West Germany in his senior year of college. His favorite subject has always been German. With the help of a fresh start away from people he knew, Les came out more fully, diving into the gay activist organizations there and eventually leather bars.
@@ -67,7 +67,7 @@ alt: Les waits on a chair in a pharmacy under a "Circle of Care" sign.
 text:
 The city would also introduce him to the bear community, which he has spent more than three decades documenting. “I was in the middle of an orgy, and I looked around, and it just dawned on me,” Les said. “This is not this year’s fashion in gay San Francisco. There’s something bigger going on.” He began to collect ephemera related to bears, including magazines, newspapers, event flyers, now archived at Cornell University.
 
-While Les took the move to the LGBTQ+ hub San Francisco like duck to water, the return to Cortland after his divorce was the polar opposite. “I felt like I had jumped off the top of the Empire State Building and landed face-first on the sidewalk,” Wright said, discussing the deep social isolation he had experienced. In the last three years, Les gradually reconciled with the thought of not moving back to San Francisco and established a queer network in Syracuse. He launched Bear History Project International in 2024, continues to research his third book about bears and will appear in an upcoming documentary about bears. In May 2027, he is ready to start a new home with Gerry.
+While Les took to the move to the LGBTQ+ hub San Francisco like duck to water, the return to Cortland after his divorce was the polar opposite. “I felt like I had jumped off the top of the Empire State Building and landed face-first on the sidewalk,” Wright said, discussing the deep social isolation he had experienced. In the last three years, Les gradually reconciled with the thought of not moving back to San Francisco and established a queer network in Syracuse. He launched Bear History Project International in 2024, continues to research his third book about bears and will appear in an upcoming documentary about bears. In May 2027, he is ready to start a new home with Gerry.
 ---
 photo: Les_Kao_8.jpg
 position: inner-left
@@ -84,13 +84,13 @@ layer: Les3.jpg | x 602 | y 27 | w 561 | h 366 | rotate 5.72 | alt An archival p
 photo: Les_Kao_9.jpg
 position: inner-left
 size: medium
-caption: Les looks up as he and Gerry walks out of Wolf’s Den, a gay tavern in Syracuse. The couple had just gotten engaged in their car before arriving at Sunday brunch.
+caption: Les looks up as he and Gerry walk out of Wolf’s Den, a gay tavern in Syracuse. The couple had just gotten engaged in their car before arriving at Sunday brunch.
 alt: Les, in a knit hat and scarf, looks up at the sky.
 ---
 photo: Les_Kao_10.jpg
 position: right
 size: 751
-caption: Les and Gerry, who, at that time, had been engaged for almost two months, embrace each other at the Friends of Dorothy House Dinnner.
+caption: Les and Gerry, who, at that time, had been engaged for almost two months, embrace each other at the Friends of Dorothy House Dinner.
 alt: Les and Gerry embrace at a community dinner.
 ---
 photo: Les_Kao_11.jpg
